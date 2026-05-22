@@ -1,0 +1,7 @@
+diff --git a/out/extension.js b/out/extension.js
+index 0000000..0000001 100644
+--- a/out/extension.js
++++ b/out/extension.js
+@@ -1 +1 @@
+-function ga(){if(process.platform==="win32")return yR.join("\\\\.\\pipe","codex-ipc");let t=yR.join(mie.tmpdir(),"codex-ipc");vR.existsSync(t)||vR.mkdirSync(t,{recursive:!0});let e=process.getuid?.();return yR.join(t,e?`ipc-${e}.sock`:"ipc.sock")}
++function ga(){if(process.platform==="win32")return yR.join("\\\\.\\pipe","codex-ipc");let t=yR.join(process.env.CODEX_IPC_TMPDIR||process.env.TMPDIR||process.env.XDG_RUNTIME_DIR||process.env.HOME&&yR.join(process.env.HOME,".vscode-server","tmp")||mie.tmpdir(),"codex-ipc");vR.existsSync(t)||vR.mkdirSync(t,{recursive:!0});let e=process.getuid?.();return yR.join(t,e?`ipc-${e}.sock`:"ipc.sock")}
